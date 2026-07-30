@@ -1,0 +1,20 @@
+[Unit]
+Description=Automated CD Ripping and Tagging Service
+After=network-online.target udev.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Run as your normal user so the ripped files in ~/Music/Rips are owned by you, not root
+User=don
+# Ensure the background service explicitly has permission to access optical drives
+SupplementaryGroups=cdrom
+WorkingDirectory=/home/don/Scripts/python/autorip
+# Execute using the virtual environment's Python binary directly
+ExecStart=/home/don/Scripts/python/autorip/.venv/bin/python /home/don/Scripts/python/autorip/autorip.py
+# Automatically restart the script if a rip fails or the drive gets temporarily disconnected
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
